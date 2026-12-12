@@ -1,0 +1,178 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          ﻿
+5          options nocenter nonumber nodate orientation=portrait;
+NOTE: Option ORIENTATION changed to PORTRAIT.
+6
+7          filename res 'SAS_Output_HW2_Rachel_Donahue.rtf';
+NOTE: Fileref RES assigned to SAS_Output_HW2_Rachel_Donahue.rtf.
+8
+9          proc format;
+10             value NoYesf 0='No' 1='Yes';
+11         	value Racef   1='White' 2='Black' 3='Other';
+12         	value Statusf 1='Normal' 2='Mild' 3='Severe' 4='Threat';
+13         	value Seasonf 1='Fall' 2='Winter' 3='Spring' 4='Summer';
+14         run;
+NOTE: Format NOYESF has been output.
+NOTE: Format RACEF has been output.
+NOTE: Format STATUSF has been output.
+NOTE: Format SEASONF has been output.
+NOTE: PROCEDURE FORMAT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+15
+16
+17         /* sample rows from SeasonalEffect.xlsx, read in place of PROC IMPORT */
+18         data zero;
+19              input Age Female Race BMI Status Diabetes Renal Steroids Emergency Duration VitaminD Season RBC SSI;
+20              datalines;
+121        ;
+122        run;
+
+NOTE: The data set WORK.ZERO has 100 observations and 14 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+123
+124        data one;
+125             set zero;
+126             if ((Season eq 2) or (Season eq 4)); /* Keep Winter and Summer */
+127
+128             format Female Diabetes Renal Steroids Emergency SSI NoYesf.
+129                    Race Racef. Status Statusf. Season Seasonf.;
+130             label Age='Age (years)'
+131        	     BMI='Body Mass Index (kg/m^2)'
+132        	     Status='Physical Status'
+133        	     Renal='Chronic Renal Failure'
+134        	     Steroids='Preop Steroids'
+135        	     DurationSurgery='Surgery Duration (hours)'
+136        	     VitaminD='Vitamin D Level (ng/mL)'
+137        	     RBC='Blood Transfusion (mL)'
+138        	     SSI='Surgical Site Infection';
+139        run;
+NOTE: Variable DurationSurgery is uninitialized.
+
+NOTE: There were 100 observations read from the data set WORK.ZERO.
+NOTE: The data set WORK.ONE has 100 observations and 14 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+140
+141
+142        /*ods rtf file=res bodytitle style=journal;*/
+143
+144
+145        proc contents data=one;
+146             title1 'Seasonal Effect Data';
+147        run;
+NOTE: PROCEDURE CONTENTS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+148        ods rtf file=res bodytitle style=journal;
+149        /*Question 1 how many surgeries performed winter or summer*/
+150
+151
+152        proc freq data=one;
+153             tables Season*SSI/nocol norow nopercent;
+154        	 title1 'Season';
+155        run;
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+156        /*Question 2 */
+157        proc logistic data=one;
+158        	class Season (ref='Summer')/ param=ref;
+159        	model SSI (event='Yes')=Season;
+160        	title1 'Logistic Regression Model';
+161        run;
+NOTE: PROCEDURE LOGISTIC used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+162
+163
+164        /*Question 2 Profile Likelihood*/
+165        proc logistic data=one;
+166        	class Season (ref='Summer')/ param=ref;
+167        	model SSI (event='Yes')=Season / clodds=pl;
+168        	title1 'Logistic Regression Model with Season as Predictor';
+169        run;
+NOTE: PROCEDURE LOGISTIC used (Total process time):
+      real time           0.12 seconds
+      cpu time            0.11 seconds
+      
+
+170
+171
+172        /*Question 3*/
+173
+174        proc logistic data=one;
+175        	class Season (ref='Summer')/ param=ref;
+176        	model SSI (event='Yes')=Season Duration;
+177        	title1 'Logistic Regression Model with Season as Predictor';
+178        run;
+NOTE: PROCEDURE LOGISTIC used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+179
+180        /*Question 4*/
+181
+182        proc logistic data=one;
+183        	class Season (ref='Summer')/ param=ref;
+184        	model SSI (event='Yes')=Season Duration Season*Duration;
+185        	output out=probs3 predicted=plogst reschi=DpDResid;
+186        	effectplot slicefit(X=Duration sliceby=Season);
+187        	title1 'Logistic Regression with Interaction Model with Interaction Term';
+188        run;
+NOTE: The data set WORK.PROBS3 has 100 observations and 17 variables.
+NOTE: PROCEDURE LOGISTIC used (Total process time):
+      real time           0.13 seconds
+      cpu time            0.13 seconds
+      
+
+189        /*Question 5*/
+190
+191
+192        proc sgplot data=probs3;
+193         scatter x=Duration y=DpDResid;
+194         yaxis min=-3 max=3;
+195         title 'Residuals for Duration';
+196        run;
+NOTE: Listing image output written to ./ods_output/sgplot.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.09 seconds
+      cpu time            0.09 seconds
+      
+
+197
+198
+199        proc sgplot data=probs3;
+200         scatter x=Season y=DpDResid;
+201         yaxis min=-3 max=3;
+202         title 'Residuals for Season';
+203        run;
+NOTE: Listing image output written to ./ods_output/sgplot1.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.10 seconds
+      cpu time            0.10 seconds
+      
+
+204
+205        ods rtf close;
+NOTE: ODS RTF: wrote report to /tmp/work/r_4f856457fd504f03bede8a5dd675e304/SAS_Output_HW2_Rachel_Donahue.rtf.
+206        quit;

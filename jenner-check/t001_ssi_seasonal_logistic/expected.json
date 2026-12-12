@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-12T16:09:50.353468Z",
+  "_captured_run_id": "r_4f856457fd504f03bede8a5dd675e304",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.ZERO has 100 observations and 14 variables.",
+    "NOTE: The data set WORK.ONE has 100 observations and 14 variables.",
+    "NOTE: The data set WORK.PROBS3 has 100 observations and 17 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

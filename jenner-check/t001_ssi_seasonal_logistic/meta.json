@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_ssi_seasonal_logistic",
+  "source_file": "RachelDonahueHW2Script.sas",
+  "source_blob_sha": "d59e07ddba460dbb2fc244d151d1fea97d262ec7",
+  "source_commit": "f911e098b15a24c0d7a7933ef386fef557ba66f5",
+  "notes": "Season-vs-SSI logistic models with Duration and a Season*Duration interaction; PROC IMPORT of SeasonalEffect.xlsx replaced by 100 sampled rows as datalines, filename paths made relative; the ODDSRATIO model and the Season*Duration scatter step are left out."
+}

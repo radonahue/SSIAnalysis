@@ -1,0 +1,387 @@
+Seasonal Effect Data
+
+The CONTENTS Procedure
+
+Data Set Name        WORK.ONE               Observations          100
+Member Type          DATA                   Variables             14
+Engine               PARQUET                Indexes               0
+Created              12/12/2026 16:09:38    Observation Length    112
+Last Modified        12/12/2026 16:09:38    Deleted Observations  0
+Protection                                  Compressed            NO
+Data Set Type                               Sorted                NO
+Label
+Encoding             utf-8  Unicode (UTF-8)
+
+
+                                           Engine/Host Dependent Information
+
+Data Set Page Size  16384
+Max Obs per Page    145
+Filename            /tmp/work/r_4f856457fd504f03bede8a5dd675e304/work/155219bc-1fa2-4ba8-8726-1953ee04cb92/one.parquet
+Release Created     1.5.139
+Host Created        LINUX
+Inode Number        15815573
+Access Permission   rw-r--r--
+File Size (bytes)   12363
+
+
+              Alphabetic List of Variables and Attributes
+
+ #    Variable     Type    Len    Format      Label
+
+ 1    Age          Num       8                Age (years)
+ 4    BMI          Num       8                Body Mass Index (kg/m^2)
+ 6    Diabetes     Num       8    NOYESF.
+10    Duration     Num       8
+ 9    Emergency    Num       8    NOYESF.
+ 2    Female       Num       8    NOYESF.
+ 3    Race         Num       8    RACEF.
+13    RBC          Num       8                Blood Transfusion (mL)
+ 7    Renal        Num       8    NOYESF.     Chronic Renal Failure
+12    Season       Num       8    SEASONF.
+14    SSI          Num       8    NOYESF.     Surgical Site Infection
+ 5    Status       Num       8    STATUSF.    Physical Status
+ 8    Steroids     Num       8    NOYESF.     Preop Steroids
+11    VitaminD     Num       8                Vitamin D Level (ng/mL)
+
+
+Season
+
+The FREQ Procedure
+
+Table of Season by SSI
+
+Season
+          SSI(Surgical Site Infection)
+
+Frequency|No      |Yes     |  Total
+---------+--------+--------+
+Winter   |     31 |     10 |     41
+---------+--------+--------+
+Summer   |     39 |     20 |     59
+---------+--------+--------+
+Total          70       30      100
+
+
+Logistic Regression Model
+
+The LOGISTIC Procedure
+                         Model Information                          
+
+Data Set                   WORK.ONE                                 
+Response Variable          SSI               Surgical Site Infection
+Number of Response Levels  2                                        
+Model                      binary logit                             
+Optimization Technique     Fisher's scoring                         
+
+Number of Observations Read       100
+Number of Observations Used       100
+
+            Response Profile            
+    Probability modeled is SSI='Yes'    
+
+Ordered Value  SSI       Total Frequency
+-------------  --------  ---------------
+            1  No                     70
+            2  Yes                    30
+
+      Class Level Information       
+
+                    Design Variables
+Class     Value                     
+--------  --------  ----------------
+Season    Summer                   0
+          Winter                   1
+
+          Model Convergence Status           
+
+Convergence criterion (GCONV=1E-8) satisfied.
+
+               Model Fit Statistics                
+
+Criterion  Intercept Only  Intercept and Covariates
+---------  --------------  ------------------------
+AIC               124.173                   125.116
+SC                126.778                   130.327
+-2 Log L          122.173                   121.116
+
+      Testing Global Null Hypothesis: BETA=0      
+
+Test              Chi-Square        DF  Pr > ChiSq
+----------------  ----------  --------  ----------
+Likelihood Ratio      1.0565         1      0.3040
+Score                 1.0414         1      0.3075
+Wald                  1.0334         1      0.3094
+
+          Type 3 Analysis of Effects           
+
+Effect          DF  Wald Chi-Square  Pr > ChiSq
+--------  --------  ---------------  ----------
+Season           1           1.0334      0.3094
+
+                      Analysis of Maximum Likelihood Estimates                      
+
+Parameter                  DF  Estimate  Standard Error  Wald Chi-Square  Pr > ChiSq
+---------  --------  --------  --------  --------------  ---------------  ----------
+Intercept                   1   -0.6678          0.2750           5.8961      0.0152
+Season     Winter           1   -0.4635          0.4560           1.0334      0.3094
+
+                       Odds Ratio Estimates                        
+
+                                         95% Wald Confidence Limits
+Effect                   Point Estimate                            
+-----------------------  --------------  ------------  ------------
+Season Winter vs Summer           0.629         0.257         1.537
+
+Association of Predicted Probabilities and Observed Responses
+
+Percent Concordant      29.5  Somers' D     0.110
+Percent Discordant      18.6  Gamma         0.228
+Percent Tied            51.9  Tau-a         0.046
+Pairs                   2100  c             0.555
+
+
+Logistic Regression Model with Season as Predictor
+
+The LOGISTIC Procedure
+                         Model Information                          
+
+Data Set                   WORK.ONE                                 
+Response Variable          SSI               Surgical Site Infection
+Number of Response Levels  2                                        
+Model                      binary logit                             
+Optimization Technique     Fisher's scoring                         
+
+Number of Observations Read       100
+Number of Observations Used       100
+
+            Response Profile            
+    Probability modeled is SSI='Yes'    
+
+Ordered Value  SSI       Total Frequency
+-------------  --------  ---------------
+            1  No                     70
+            2  Yes                    30
+
+      Class Level Information       
+
+                    Design Variables
+Class     Value                     
+--------  --------  ----------------
+Season    Summer                   0
+          Winter                   1
+
+          Model Convergence Status           
+
+Convergence criterion (GCONV=1E-8) satisfied.
+
+               Model Fit Statistics                
+
+Criterion  Intercept Only  Intercept and Covariates
+---------  --------------  ------------------------
+AIC               124.173                   125.116
+SC                126.778                   130.327
+-2 Log L          122.173                   121.116
+
+      Testing Global Null Hypothesis: BETA=0      
+
+Test              Chi-Square        DF  Pr > ChiSq
+----------------  ----------  --------  ----------
+Likelihood Ratio      1.0565         1      0.3040
+Score                 1.0414         1      0.3075
+Wald                  1.0334         1      0.3094
+
+          Type 3 Analysis of Effects           
+
+Effect          DF  Wald Chi-Square  Pr > ChiSq
+--------  --------  ---------------  ----------
+Season           1           1.0334      0.3094
+
+                      Analysis of Maximum Likelihood Estimates                      
+
+Parameter                  DF  Estimate  Standard Error  Wald Chi-Square  Pr > ChiSq
+---------  --------  --------  --------  --------------  ---------------  ----------
+Intercept                   1   -0.6678          0.2750           5.8961      0.0152
+Season     Winter           1   -0.4635          0.4560           1.0334      0.3094
+
+                       Odds Ratio Estimates                        
+
+                                         95% Wald Confidence Limits
+Effect                   Point Estimate                            
+-----------------------  --------------  ------------  ------------
+Season Winter vs Summer           0.629         0.257         1.537
+
+Association of Predicted Probabilities and Observed Responses
+
+Percent Concordant      29.5  Somers' D     0.110
+Percent Discordant      18.6  Gamma         0.228
+Percent Tied            51.9  Tau-a         0.046
+Pairs                   2100  c             0.555
+
+ Odds Ratio Estimates and Profile-Likelihood Confidence Intervals 
+
+                                             95% Confidence Limits
+Effect                       Unit  Estimate                       
+-----------------------  --------  --------  ----------  ---------
+Season Winter vs Summer    1.0000     0.629       0.250      1.513
+
+
+Logistic Regression Model with Season as Predictor
+
+The LOGISTIC Procedure
+                         Model Information                          
+
+Data Set                   WORK.ONE                                 
+Response Variable          SSI               Surgical Site Infection
+Number of Response Levels  2                                        
+Model                      binary logit                             
+Optimization Technique     Fisher's scoring                         
+
+Number of Observations Read       100
+Number of Observations Used       100
+
+            Response Profile            
+    Probability modeled is SSI='Yes'    
+
+Ordered Value  SSI       Total Frequency
+-------------  --------  ---------------
+            1  No                     70
+            2  Yes                    30
+
+      Class Level Information       
+
+                    Design Variables
+Class     Value                     
+--------  --------  ----------------
+Season    Summer                   0
+          Winter                   1
+
+          Model Convergence Status           
+
+Convergence criterion (GCONV=1E-8) satisfied.
+
+               Model Fit Statistics                
+
+Criterion  Intercept Only  Intercept and Covariates
+---------  --------------  ------------------------
+AIC               124.173                   118.226
+SC                126.778                   126.041
+-2 Log L          122.173                   112.226
+
+      Testing Global Null Hypothesis: BETA=0      
+
+Test              Chi-Square        DF  Pr > ChiSq
+----------------  ----------  --------  ----------
+Likelihood Ratio      9.9471         2      0.0069
+Score                 9.7656         2      0.0076
+Wald                  8.8156         2      0.0122
+
+          Type 3 Analysis of Effects           
+
+Effect          DF  Wald Chi-Square  Pr > ChiSq
+--------  --------  ---------------  ----------
+Season           1           1.6489      0.1991
+Duration         1           7.9414      0.0048
+
+                      Analysis of Maximum Likelihood Estimates                      
+
+Parameter                  DF  Estimate  Standard Error  Wald Chi-Square  Pr > ChiSq
+---------  --------  --------  --------  --------------  ---------------  ----------
+Intercept                   1   -2.0792          0.5987          12.0625      0.0005
+Season     Winter           1   -0.6157          0.4795           1.6489      0.1991
+Duration                    1    0.3984          0.1414           7.9414      0.0048
+
+                       Odds Ratio Estimates                        
+
+                                         95% Wald Confidence Limits
+Effect                   Point Estimate                            
+-----------------------  --------------  ------------  ------------
+Season Winter vs Summer           0.540         0.211         1.383
+Duration                          1.489         1.129         1.965
+
+Association of Predicted Probabilities and Observed Responses
+
+Percent Concordant      71.4  Somers' D     0.429
+Percent Discordant      28.5  Gamma         0.430
+Percent Tied             0.1  Tau-a         0.182
+Pairs                   2100  c             0.715
+
+
+Logistic Regression with Interaction Model with Interaction Term
+
+The LOGISTIC Procedure
+                         Model Information                          
+
+Data Set                   WORK.ONE                                 
+Response Variable          SSI               Surgical Site Infection
+Number of Response Levels  2                                        
+Model                      binary logit                             
+Optimization Technique     Fisher's scoring                         
+
+Number of Observations Read       100
+Number of Observations Used       100
+
+            Response Profile            
+    Probability modeled is SSI='Yes'    
+
+Ordered Value  SSI       Total Frequency
+-------------  --------  ---------------
+            1  No                     70
+            2  Yes                    30
+
+      Class Level Information       
+
+                    Design Variables
+Class     Value                     
+--------  --------  ----------------
+Season    Summer                   0
+          Winter                   1
+
+          Model Convergence Status           
+
+Convergence criterion (GCONV=1E-8) satisfied.
+
+               Model Fit Statistics                
+
+Criterion  Intercept Only  Intercept and Covariates
+---------  --------------  ------------------------
+AIC               124.173                   120.198
+SC                126.778                   130.619
+-2 Log L          122.173                   112.198
+
+      Testing Global Null Hypothesis: BETA=0      
+
+Test              Chi-Square        DF  Pr > ChiSq
+----------------  ----------  --------  ----------
+Likelihood Ratio      9.9745         3      0.0188
+Score                 9.8569         3      0.0198
+Wald                  8.8392         3      0.0315
+
+                     Joint Tests                      
+
+Effect                 DF  Wald Chi-Square  Pr > ChiSq
+---------------  --------  ---------------  ----------
+Season                  1           0.1056      0.7452
+Duration                1           5.6727      0.0172
+Duration*Season         1           0.0274      0.8686
+
+NOTE: Under full-rank parameterizations, Type 3 effect tests are replaced by joint tests. The joint test for an effect  
+is a test that all the parameters associated with that effect are zero. Such joint tests might not be equivalent to Type
+3 effect tests under GLM parameterization.                                                                              
+
+                         Analysis of Maximum Likelihood Estimates                         
+
+Parameter                        DF  Estimate  Standard Error  Wald Chi-Square  Pr > ChiSq
+---------------  --------  --------  --------  --------------  ---------------  ----------
+Intercept                         1   -2.1403          0.7095           9.0996      0.0026
+Season           Winter           1   -0.4177          1.2855           0.1056      0.7452
+Duration                          1    0.4148          0.1742           5.6727      0.0172
+Duration*Season  Winter           1   -0.0497          0.3005           0.0274      0.8686
+
+Association of Predicted Probabilities and Observed Responses
+
+Percent Concordant      71.6  Somers' D     0.434
+Percent Discordant      28.2  Gamma         0.434
+Percent Tied             0.1  Tau-a         0.184
+Pairs                   2100  c             0.717
+
